@@ -23,8 +23,6 @@ The website uses Astro with static output, Astro presentation components, CSS cu
 
 The four files under each `src/content/{library}/{section}/{method}/` directory remain the single source for examples and tests. `src/helpers/content.mjs` reads and sorts the existing filesystem at build time, renders notes, and removes test exports from displayed code. No example code executes during the website build. `modules/` retains the contribution CLI, contributor updates and CodeSandbox generation; the two CodeSandbox JSON reference files remain unchanged.
 
-See [the migration report](./docs/migration/README.md) for measurements and validation details.
-
 ## Contributors
 
 [//]: contributor-faces
