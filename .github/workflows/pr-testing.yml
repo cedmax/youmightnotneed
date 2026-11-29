@@ -6,14 +6,16 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: browniebroke/read-nvmrc-action@v1
-        id: nvmrc
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '${{ steps.nvmrc.outputs.node_version }}'
+          node-version-file: '.nvmrc'
           cache: 'yarn'
       - run: yarn install --prefer-offline --frozen-lockfile
-      - run: yarn test
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      - run: yarn lint
+      - run: yarn build
+      - run: yarn check:static
+      - run: yarn test --runInBand
+      - uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}

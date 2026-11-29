@@ -1,0 +1,89 @@
+---
+import { highlight } from '../helpers/highlight.mjs'
+import sandboxes from '../code-sandbox.json'
+const { method } = Astro.props
+const testHint = 'check the tests for more details'
+---
+<div class="notes" set:html={method.notes} />
+<div class="comparison">
+  {method.variants.map(variant => (
+    <div class:list={['variant', { vanilla: variant.name === 'plain js' }]}>
+      <h4>{variant.name}{variant.name === 'plain js' && sandboxes[method.id] && <a class="button sandbox-link" href={sandboxes[method.id]}>codesandbox.io</a>}</h4>
+      <Fragment set:html={highlight(variant.code.replace(`\n// => ${testHint}`, ''))} />
+      {variant.code.includes(testHint) && <button class="test-hint" data-tests-for={method.name} hidden>{testHint}</button>}
+      {variant.name === 'plain js' && method.resources && <span class="resources" set:html={method.resources} />}
+    </div>
+  ))}
+</div>
+<div class="tests" id={`tests-${method.name}`}>
+  <h4>Test</h4>
+  <Fragment set:html={highlight(method.spec)} />
+</div>
+
+<style>
+  .comparison {
+    padding-bottom: 5.5rem;
+    margin: auto;
+  }
+  .comparison :global(code),
+  .tests :global(code) {
+    display: block;
+    padding: 15px;
+    background: var(--custom-bk-code);
+    border: 0;
+    border-left: 3px solid var(--nc-lk-1);
+    border-radius: 0;
+  }
+
+  .notes {
+    max-width: 768px;
+  }
+  .notes :global(a) {
+    padding: 0 3px;
+  }
+  .notes :global(code) {
+    color: var(--nc-tx-1);
+    background: var(--custom-bk-code);
+    border-radius: 7px;
+    padding: 3px 5px;
+  }
+  .resources {
+    font-size: 85%;
+  }
+  .resources :global(a) {
+    margin-left: 0.5rem;
+    text-decoration: underline dotted;
+  }
+  .test-hint {
+    margin: 1em 0 2em;
+  }
+  .tests {
+    padding-bottom: 4em;
+  }
+  :global(.js) .tests {
+    display: none;
+  }
+  :global(.js .show-all-tests) .tests,
+  :global(.js .show-test) .tests {
+    display: block;
+  }
+
+  @media (min-width: 800px) {
+    .comparison {
+      display: flex;
+      justify-content: space-between;
+    }
+    .comparison > div {
+      overflow: hidden;
+      width: 48%;
+    }
+    .comparison > div :global(pre) {
+      margin-bottom: 0;
+    }
+  }
+
+  .sandbox-link {
+    font-weight: 400;
+    text-transform: none;
+  }
+</style>

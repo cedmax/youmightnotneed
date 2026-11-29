@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro'
+import LibPage from '../components/LibPage.astro'
+import { routes, loadPage } from '../helpers/content.mjs'
+export function getStaticPaths() {
+  return routes.map(key => ({ params: { page: key === 'index' ? undefined : key }, props: loadPage(key) }))
+}
+const page = Astro.props
+---
+<Page {...page}>
+  {page.sections.length > 0 && <LibPage sections={page.sections} />}
+  {page.key === 'css' && <div class="content"><div class="video"><iframe title="First class styles" width="560" height="315" src="https://www.youtube.com/embed/KmtgJ1d4zuY" allowfullscreen /></div></div>}
+</Page>

@@ -6,6 +6,25 @@ Currently working on [Lodash](./src/content/lodash-missing.md) and [date-fns](./
 
 Please read [how to contribute](./src/content/how-to-contribute.md) if you want to add any implementation.
 
+## Development
+
+Use Node.js 24 LTS (`nvm use`) and Yarn Classic.
+
+```sh
+yarn install --frozen-lockfile
+yarn start                 # Astro development server on port 3000
+yarn test --runInBand       # Existing executable example tests, with linting
+yarn build                 # Static site in dist/
+yarn check:static          # Validate generated routes, examples, links and assets
+yarn preview               # Serve the production build on port 3000
+```
+
+The website uses Astro with static output, Astro presentation components, CSS custom properties and small vanilla JavaScript enhancements. Shiki highlights examples at build time; no client framework or highlighter is shipped. Netlify publishes `dist/` using the checked-in build configuration. CI runs linting, all example tests, the production build and static-output checks.
+
+The four files under each `src/content/{library}/{section}/{method}/` directory remain the single source for examples and tests. `src/helpers/content.mjs` reads and sorts the existing filesystem at build time, renders notes, and removes test exports from displayed code. No example code executes during the website build. `modules/` retains the contribution CLI, contributor updates and CodeSandbox generation; the two CodeSandbox JSON reference files remain unchanged.
+
+See [the migration report](./docs/migration/README.md) for measurements and validation details.
+
 ## Contributors
 
 [//]: contributor-faces

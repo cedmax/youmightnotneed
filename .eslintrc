@@ -1,16 +1,13 @@
 {
-  "extends": [
-    "eslint:recommended",
-    "plugin:react/recommended",
-    "prettier",
-    "next/core-web-vitals"
-  ],
+  "extends": ["eslint:recommended", "prettier"],
   "env": {
     "jest": true,
-    "es6": true
+    "es6": true,
+    "node": true,
+    "browser": true
   },
-  "rules": {
-    "react/display-name": 0,
-    "import/no-anonymous-default-export": 0
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module"
   }
 }

@@ -61,7 +61,20 @@ Resources: [Spread syntax](https://developer.mozilla.org/docs/Web/JavaScript/Ref
 
 ## How it make it work on local
 
-`yarn` to install dependencies.  
-`yarn start` to launch the watch mode.  
-`yarn test` to launch the tests.  
-`yarn build` to create the built version in the `dist` folder.
+Use Node.js 24 LTS (`nvm use`) and Yarn Classic.
+
+`yarn install --frozen-lockfile` to install dependencies.
+
+`yarn start` to launch the watch mode.
+
+`yarn test` to launch the tests.
+
+`yarn build` to create the static Astro site in the `dist` folder.
+
+`yarn check:static` to verify the built routes, code examples, tests, anchors and assets.
+
+`yarn preview` to serve the production build on port 3000.
+
+Astro renders the website at build time. The existing four files remain the source of truth: use `date-fns.js` instead of `lodash.js` for date-fns methods. Do not copy examples into page files or Markdown. Notes are rendered with the existing Markdown options, and Shiki highlights the JavaScript during the build. Test-specific exports are removed only from the displayed examples; Jest still executes the original files.
+
+The CodeSandbox generator and reference JSON files retain their existing workflow. CI validates linting, the example tests and the static production build before a pull request can merge.

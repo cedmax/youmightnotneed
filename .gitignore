@@ -4,7 +4,7 @@ node_modules
 # testing
 coverage
 
-# react-static
+# build output
 dist
 tmp
 artifacts 
@@ -24,3 +24,4 @@ list.json
 .dccache
 out
 .next
+.astro

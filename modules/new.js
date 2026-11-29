@@ -8,7 +8,6 @@ const base = './src/content'
 
 const getList = () => {
   try {
-    // eslint-disable-next-line import/no-unresolved
     return require('../list.json')
   } catch (e) {
     return []

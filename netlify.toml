@@ -1,8 +1,6 @@
-[[plugins]]
-package = "@netlify/plugin-sitemap"
+[build]
+command = "yarn build"
+publish = "dist"
 
-  [plugins.inputs]
-  buildDir = "dist"
-  exclude = [
-    '**/404.html'
-  ]
+[build.environment]
+NODE_VERSION = "24"
