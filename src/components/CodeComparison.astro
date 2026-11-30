@@ -7,7 +7,7 @@ const testHint = 'check the tests for more details'
 
 <div class="notes" set:html={method.notes} />
 <div class="comparison">
-  {method.variants.map(variant => (
+  {method.variants.map(async variant => (
     <div class:list={['variant', { vanilla: variant.name === 'plain js' }]}>
       <h4>
         {variant.name}
@@ -18,7 +18,9 @@ const testHint = 'check the tests for more details'
         )}
       </h4>
       <Fragment
-        set:html={highlight(variant.code.replace(`\n// => ${testHint}`, ''))}
+        set:html={await highlight(
+          variant.code.replace(`\n// => ${testHint}`, ''),
+        )}
       />
       {variant.code.includes(testHint) && (
         <button
@@ -39,7 +41,7 @@ const testHint = 'check the tests for more details'
 </div>
 <div class="tests" id={`tests-${method.name}`}>
   <h4>Test</h4>
-  <Fragment set:html={highlight(method.spec)} />
+  <Fragment set:html={await highlight(method.spec)} />
 </div>
 
 <style>
