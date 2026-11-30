@@ -4,14 +4,36 @@ import sandboxes from '../code-sandbox.json'
 const { method } = Astro.props
 const testHint = 'check the tests for more details'
 ---
+
 <div class="notes" set:html={method.notes} />
 <div class="comparison">
   {method.variants.map(variant => (
     <div class:list={['variant', { vanilla: variant.name === 'plain js' }]}>
-      <h4>{variant.name}{variant.name === 'plain js' && sandboxes[method.id] && <a class="button sandbox-link" href={sandboxes[method.id]}>codesandbox.io</a>}</h4>
-      <Fragment set:html={highlight(variant.code.replace(`\n// => ${testHint}`, ''))} />
-      {variant.code.includes(testHint) && <button class="test-hint" data-tests-for={method.name} hidden>{testHint}</button>}
-      {variant.name === 'plain js' && method.resources && <span class="resources" set:html={method.resources} />}
+      <h4>
+        {variant.name}
+        {variant.name === 'plain js' && sandboxes[method.id] && (
+          <a class="button sandbox-link" href={sandboxes[method.id]}>
+            codesandbox.io
+          </a>
+        )}
+      </h4>
+      <Fragment
+        set:html={highlight(variant.code.replace(`\n// => ${testHint}`, ''))}
+      />
+      {variant.code.includes(testHint) && (
+        <button
+          class="test-hint"
+          data-tests-for={method.name}
+          aria-controls={`tests-${method.name}`}
+          aria-expanded="false"
+          hidden
+        >
+          {testHint}
+        </button>
+      )}
+      {variant.name === 'plain js' && method.resources && (
+        <span class="resources" set:html={method.resources} />
+      )}
     </div>
   ))}
 </div>

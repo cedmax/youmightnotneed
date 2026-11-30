@@ -16,6 +16,7 @@ pnpm start                 # Astro development server on port 3000
 pnpm test --runInBand       # Existing executable example tests, with linting
 pnpm build                 # Static site in dist/
 pnpm preview               # Serve the production build on port 3000
+pnpm format:astro          # Format Astro components, layouts and pages
 ```
 
 The website uses Astro with static output, Astro presentation components, CSS custom properties and small vanilla JavaScript enhancements. Shiki highlights examples at build time; no client framework or highlighter is shipped. Netlify publishes `dist/` using the checked-in build configuration. CI runs linting, all example tests and the production build.

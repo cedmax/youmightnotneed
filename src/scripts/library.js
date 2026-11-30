@@ -11,10 +11,8 @@ document.querySelector('#search').addEventListener('input', event => {
   const value = event.target.value.toLowerCase()
   for (const method of methods)
     method.hidden = !method.dataset.method.toLowerCase().startsWith(value)
-  let visible = 0
   for (const row of rows) {
     row.hidden = !row.querySelector('.method:not([hidden])')
-    if (!row.hidden) row.classList.toggle('alternate', ++visible % 2 === 1)
   }
 })
 showTests.addEventListener('change', () => {
@@ -24,8 +22,8 @@ showTests.addEventListener('change', () => {
       'aria-expanded',
       String(
         showTests.checked ||
-          button.closest('.method').classList.contains('show-test')
-      )
+          button.closest('.method').classList.contains('show-test'),
+      ),
     )
   }
 })
@@ -36,19 +34,13 @@ library.addEventListener('click', event => {
   method.classList.add('show-test')
   button.setAttribute('aria-expanded', 'true')
 })
-for (const button of library.querySelectorAll('[data-tests-for]')) {
-  button.setAttribute('aria-controls', `tests-${button.dataset.testsFor}`)
-  button.setAttribute('aria-expanded', 'false')
-}
-for (const [index, row] of rows.entries())
-  row.classList.toggle('alternate', index % 2 === 0)
 library.addEventListener('copy', event => {
   if (!event.target.closest('.vanilla') || !event.clipboardData) return
   event.clipboardData.setData(
     'text/plain',
     `// WARNING: This is not a drop in replacement solution and
 // it might not work for some edge cases. Test your code!${' '}
-${window.getSelection().toString()}`
+${window.getSelection().toString()}`,
   )
   event.preventDefault()
 })

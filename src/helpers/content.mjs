@@ -40,44 +40,46 @@ export const displaySource = source =>
 const externalLinks = html =>
   html.replace(
     /<a href="([^#])/gi,
-    '<a target="_blank" rel="noopener noreferrer" href="$1'
+    '<a target="_blank" rel="noopener noreferrer" href="$1',
   )
 export const anchor = title => title.replace(/^([0-9]+-)/, '')
 
-export function loadMethods(library) {
-  // glob@8 used alphabetical ordering. Sort explicitly instead of relying on readdir order.
-  return fs
-    .readdirSync(path.join(root, library))
+const directories = directory =>
+  fs
+    .readdirSync(directory, { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
     .sort()
-    .flatMap(section => {
-      const directory = path.join(root, library, section)
-      if (!fs.statSync(directory).isDirectory()) return []
-      const methods = fs
-        .readdirSync(directory)
-        .sort()
-        .map(method => {
-          const directory = path.join(root, library, section, method)
-          const read = name =>
-            fs.readFileSync(path.join(directory, name), 'utf8')
-          const [description, resources] = readMarkdown(
-            `${library}/${section}/${method}/notes`
-          ).split('<p>Resources:')
-          return {
-            name: method,
-            id: `${library}/${section}/${method}`,
-            notes: externalLinks(description.trim()),
-            resources: resources ? `Resources:${resources}` : null,
-            variants: [library, 'plain js'].map(name => ({
-              name,
-              code: displaySource(
-                read(name === 'plain js' ? 'vanilla.js' : `${library}.js`)
-              ),
-            })),
-            spec: displaySource(read('spec.js')),
-          }
-        })
-      return [{ name: section, methods }]
-    })
+
+function loadMethod(library, section, method) {
+  const id = `${library}/${section}/${method}`
+  const directory = path.join(root, id)
+  const read = file =>
+    displaySource(fs.readFileSync(path.join(directory, file), 'utf8'))
+  const [description, resources] = readMarkdown(`${id}/notes`).split(
+    '<p>Resources:',
+  )
+  return {
+    name: method,
+    id,
+    notes: externalLinks(description.trim()),
+    resources: resources ? `Resources:${resources}` : null,
+    variants: [
+      { name: library, code: read(`${library}.js`) },
+      { name: 'plain js', code: read('vanilla.js') },
+    ],
+    spec: read('spec.js'),
+  }
+}
+
+export function loadMethods(library) {
+  // Match glob@8's alphabetical ordering without relying on readdir order.
+  return directories(path.join(root, library)).map(section => ({
+    name: section,
+    methods: directories(path.join(root, library, section)).map(method =>
+      loadMethod(library, section, method),
+    ),
+  }))
 }
 
 export function loadPage(key) {

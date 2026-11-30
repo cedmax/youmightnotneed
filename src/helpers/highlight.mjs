@@ -51,8 +51,8 @@ export const highlightStyles = lightColors
   .flatMap((light, lightIndex) =>
     darkColors.map(
       (dark, darkIndex) =>
-        `.shiki .s${lightIndex}${darkIndex}{color:#${light};--shiki-dark:#${dark}}`
-    )
+        `.shiki .s${lightIndex}${darkIndex}{color:#${light};--shiki-dark:#${dark}}`,
+    ),
   )
   .join('\n')
 const classes = {
@@ -60,13 +60,12 @@ const classes = {
     delete node.properties.style
   },
   span(node) {
-    const style = node.properties.style
-    const colors =
-      typeof style === 'string' &&
-      style.match(/^color:#([a-f0-9]+);--shiki-dark:#([a-f0-9]+)$/i)
+    const colors = /^color:#([a-f0-9]+);--shiki-dark:#([a-f0-9]+)$/i.exec(
+      node.properties.style,
+    )
     if (!colors) return
     node.properties.class = `s${lightColors.indexOf(
-      colors[1].toLowerCase()
+      colors[1].toLowerCase(),
     )}${darkColors.indexOf(colors[2].toLowerCase())}`
     delete node.properties.style
   },

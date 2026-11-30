@@ -2,8 +2,15 @@
 import '@exampledev/new.css/new.css'
 import '../styles/site.css'
 const { title, content, footer, key } = Astro.props
-const siteRoot = process.env.PULL_REQUEST === 'true' ? process.env.DEPLOY_PRIME_URL : (process.env.URL || 'https://youmightnotneed.com').replace('http://', 'https://')
+const siteRoot =
+  process.env.PULL_REQUEST === 'true'
+    ? process.env.DEPLOY_PRIME_URL
+    : (process.env.URL || 'https://youmightnotneed.com').replace(
+        'http://',
+        'https://',
+      )
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -11,7 +18,10 @@ const siteRoot = process.env.PULL_REQUEST === 'true' ? process.env.DEPLOY_PRIME_
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="msvalidate.01" content="0B159474AD5BF3967C81DAEA4C4F9F2B" />
-    <meta name="description" content={'A collection of "You might not need ${something}" resources'} />
+    <meta
+      name="description"
+      content={'A collection of "You might not need ${something}" resources'}
+    />
     <meta property="og:image" content={`${siteRoot}/share.jpg`} />
     <link rel="stylesheet" href="/highlight.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -24,32 +34,64 @@ const siteRoot = process.env.PULL_REQUEST === 'true' ? process.env.DEPLOY_PRIME_
       document.documentElement.classList.add('js')
       try {
         const saved = localStorage.getItem('theme')
-        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
-      } catch { /* Use the system preference. */ }
+        if (saved === 'dark' || saved === 'light')
+          document.documentElement.dataset.theme = saved
+      } catch {
+        /* Use the system preference. */
+      }
     </script>
   </head>
   <body id="top">
     <nav aria-label="Main navigation">
-      {[[ '/', 'You Might Not Need', 'index' ], [ '/lodash', 'lodash', 'lodash' ], [ '/date-fns', 'date-fns', 'date-fns' ], [ '/css', 'css', 'css' ]].map(([href, label, route]) => <a href={href} aria-current={key === route ? 'page' : undefined}>{label}</a>)}
-      <button id="theme-toggle" hidden>toggle dark mode</button>
-      <a class="badge" target="_blank" href="https://github.com/cedmax/youmightnotneed" rel="noopener noreferrer" aria-label="View this project on GitHub">
-        <svg height="60" width="60" viewBox="0 0 80 80" aria-hidden="true"><path d="M42.48 32.81c-1.27-.6-3.04-2-2.32-4.87 0 0 .58-2.05-.67-3.52 0 0-1.35-1.38-.93.73 0 0 .48 1.31-.48 3.52 0 0-1.57 3.05 2.58 5.95l-2.2 2.18H36.8L0 0h80v80L45.44 45.44l-.4-.88c-.07-.35-.1-.7.08-.88l3.74-3.71c1.28-1.28 1.67-2.56 1.6-3.46 3.4 2.69 7.75 4.74 13-.51a7.5 7.5 0 0 0 2.27-5.09 6.95 6.95 0 0 0 3.49-3.74s-.8-1.5-5.19-2.34c-.77-1.4-1.79-2.75-2.94-3.9a18.77 18.77 0 0 0-3.87-2.95c-.87-4.38-2.37-5.15-2.37-5.15-2.63 1.12-3.55 2.98-3.75 3.49a7.52 7.52 0 0 0-5.08 2.24c-5.22 5.25-3.2 9.6-.52 13-.73-.07-1.7.18-2.72.95z" /></svg>
+      {[
+        ['/', 'You Might Not Need', 'index'],
+        ['/lodash', 'lodash', 'lodash'],
+        ['/date-fns', 'date-fns', 'date-fns'],
+        ['/css', 'css', 'css'],
+      ].map(([href, label, route]) => (
+        <a href={href} aria-current={key === route ? 'page' : undefined}>
+          {label}
+        </a>
+      ))}
+      <button id="theme-toggle" hidden>
+        toggle dark mode
+      </button>
+      <a
+        class="badge"
+        target="_blank"
+        href="https://github.com/cedmax/youmightnotneed"
+        rel="noopener noreferrer"
+        aria-label="View this project on GitHub"
+      >
+        <svg height="60" width="60" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M42.48 32.81c-1.27-.6-3.04-2-2.32-4.87 0 0 .58-2.05-.67-3.52 0 0-1.35-1.38-.93.73 0 0 .48 1.31-.48 3.52 0 0-1.57 3.05 2.58 5.95l-2.2 2.18H36.8L0 0h80v80L45.44 45.44l-.4-.88c-.07-.35-.1-.7.08-.88l3.74-3.71c1.28-1.28 1.67-2.56 1.6-3.46 3.4 2.69 7.75 4.74 13-.51a7.5 7.5 0 0 0 2.27-5.09 6.95 6.95 0 0 0 3.49-3.74s-.8-1.5-5.19-2.34c-.77-1.4-1.79-2.75-2.94-3.9a18.77 18.77 0 0 0-3.87-2.95c-.87-4.38-2.37-5.15-2.37-5.15-2.63 1.12-3.55 2.98-3.75 3.49a7.52 7.52 0 0 0-5.08 2.24c-5.22 5.25-3.2 9.6-.52 13-.73-.07-1.7.18-2.72.95z" />
+        </svg>
       </a>
     </nav>
     <main>
       <div class="content" set:html={content} />
       <slot />
     </main>
-    <footer><div class="content" set:html={footer} /></footer>
+    <footer>
+      <div class="content" set:html={footer} />
+    </footer>
     <script>
       const button = document.querySelector('#theme-toggle')
       button.hidden = false
       button.addEventListener('click', () => {
         const root = document.documentElement
-        const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        const current =
+          root.dataset.theme ||
+          (matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light')
         const theme = current === 'light' ? 'dark' : 'light'
         root.dataset.theme = theme
-        try { localStorage.setItem('theme', theme) } catch { /* Theme still works without storage. */ }
+        try {
+          localStorage.setItem('theme', theme)
+        } catch {
+          /* Theme still works without storage. */
+        }
       })
     </script>
   </body>
