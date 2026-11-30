@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro'
+import { loadPage } from '../helpers/content.mjs'
+---
+
+<Page
+  {...loadPage('index')}
+  content="<h1>404</h1><h2>This page could not be found.</h2>"
+/>

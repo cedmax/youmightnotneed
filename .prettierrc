@@ -2,5 +2,14 @@
   "semi": false,
   "singleQuote": true,
   "arrowParens": "avoid",
-  "quoteProps": "preserve"
+  "quoteProps": "preserve",
+  "overrides": [
+    {
+      "files": "*.astro",
+      "options": {
+        "plugins": ["prettier-plugin-astro"],
+        "parser": "astro"
+      }
+    }
+  ]
 }

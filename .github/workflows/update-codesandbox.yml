@@ -12,7 +12,7 @@ jobs:
       content: ${{ steps.changes.outputs.content }}
       files: ${{ steps.changes.outputs.content_files }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v2
         id: changes
         with:
@@ -26,14 +26,13 @@ jobs:
     if: ${{ needs.triage.outputs.content == 'true' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: browniebroke/read-nvmrc-action@v1
-        id: nvmrc
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '${{ steps.nvmrc.outputs.node_version }}'
-          cache: 'yarn'
-      - run: yarn install --prefer-offline --frozen-lockfile
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
       - run: |-
           node ./modules/create-code-sandbox-cli ${{ needs.triage.outputs.files }}
       - uses: swinton/commit@v2.x

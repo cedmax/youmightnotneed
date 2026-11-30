@@ -50,14 +50,14 @@ const getNestedFolders = (path, level) => {
 
   fs.writeFileSync(
     `./src/code-sandbox-refs.json`,
-    prettier.format(JSON.stringify(currentRefs, null, 2), {
+    await prettier.format(JSON.stringify(currentRefs, null, 2), {
       filepath: `./src/code-sandbox-refs.json`,
     }),
     'utf8'
   )
   fs.writeFileSync(
     `./src/code-sandbox.json`,
-    prettier.format(JSON.stringify(currentUrls, null, 2), {
+    await prettier.format(JSON.stringify(currentUrls, null, 2), {
       filepath: `./src/code-sandbox.json`,
     }),
     'utf8'

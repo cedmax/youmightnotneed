@@ -1,0 +1,60 @@
+---
+import CodeComparison from './CodeComparison.astro'
+import { anchor } from '../helpers/content.mjs'
+const { sections } = Astro.props
+---
+
+<div class="content controls" hidden>
+  <input
+    type="search"
+    id="search"
+    aria-label="Search methods"
+    placeholder="Search..."
+  />
+  <div class="show-tests">
+    <label for="showTests">
+      Show tests? <input id="showTests" type="checkbox" />
+    </label>
+  </div>
+</div>
+<div class="library">
+  {sections.map(section => (
+    <section class="row">
+      <h2>
+        <a
+          id={anchor(section.name)}
+          name={anchor(section.name)}
+          class="anchor"
+          href={`#${anchor(section.name)}`}
+        >
+          {anchor(section.name)}
+        </a>
+      </h2>
+      {section.methods.map(method => (
+        <article class="method" data-method={method.name}>
+          <h3>
+            <a
+              id={method.name}
+              name={method.name}
+              class="anchor"
+              href={`#${method.name}`}
+            >
+              {method.name}
+            </a>
+          </h3>
+          <CodeComparison method={method} />
+        </article>
+      ))}
+    </section>
+  ))}
+</div>
+<a class="to-top" href="#top" aria-label="Go To Top" hidden>
+  🔝
+</a>
+<dialog id="sandbox-dialog" aria-label="CodeSandbox example">
+  <button class="close-dialog" aria-label="Close CodeSandbox" autofocus>
+    ✕
+  </button>
+  <iframe title="CodeSandbox example" allow="clipboard-write" />
+</dialog>
+<script src="../scripts/library.js"></script>
