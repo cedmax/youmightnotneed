@@ -63,21 +63,9 @@ pre {
   border-radius: 0 4px 4px 0;
 }
 
-.button,
-.button:hover,
-.button:focus,
-.button:active {
+.button {
   background: none;
   color: var(--nc-lk-1);
-}
-
-.button:hover,
-.button:focus,
-.button:active {
-  color: var(--nc-lk-2);
-}
-
-.button {
   padding: 0 12px;
   font-family: var(--nc-font-sans);
   font-size: 1rem;
@@ -86,6 +74,13 @@ pre {
   border: 0;
   border-radius: 4px;
   cursor: pointer;
+}
+
+.button:hover,
+.button:focus,
+.button:active {
+  background: none;
+  color: var(--nc-lk-2);
 }
 
 nav {
@@ -98,15 +93,6 @@ nav {
   position: relative;
 }
 
-nav > a:first-child {
-  color: var(--nc-tx-1);
-  font-weight: bold;
-}
-
-nav > a:first-child[aria-current]::after {
-  content: ' *';
-}
-
 nav a {
   display: inline-block;
   text-decoration: none;
@@ -114,6 +100,20 @@ nav a {
   opacity: 1;
   transition: opacity 0.15s ease-in;
   margin-right: 1rem;
+}
+
+.shiki a {
+  color: inherit;
+  text-decoration: underline dotted;
+}
+
+nav > a:first-child {
+  color: var(--nc-tx-1);
+  font-weight: bold;
+}
+
+nav > a:first-child[aria-current]::after {
+  content: ' *';
 }
 
 nav a[aria-current] {
@@ -237,11 +237,6 @@ footer {
 
 .anchor:hover::before {
   content: '# ';
-}
-
-.shiki a {
-  color: inherit;
-  text-decoration: underline dotted;
 }
 
 .shiki {
