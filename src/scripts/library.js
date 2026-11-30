@@ -1,10 +1,10 @@
 const library = document.querySelector('.library')
 const methods = [...library.querySelectorAll('.method')]
 const rows = [...library.querySelectorAll('.row')]
+const testButtons = [...library.querySelectorAll('[data-tests-for]')]
 const showTests = document.querySelector('#showTests')
 document.querySelector('.controls').hidden = false
-for (const button of library.querySelectorAll('.test-hint'))
-  button.hidden = false
+for (const button of testButtons) button.hidden = false
 
 // Match the original case-insensitive prefix search; do not trim the input.
 document.querySelector('#search').addEventListener('input', event => {
@@ -17,7 +17,7 @@ document.querySelector('#search').addEventListener('input', event => {
 })
 showTests.addEventListener('change', () => {
   library.classList.toggle('show-all-tests', showTests.checked)
-  for (const button of library.querySelectorAll('[data-tests-for]')) {
+  for (const button of testButtons) {
     button.setAttribute(
       'aria-expanded',
       String(
