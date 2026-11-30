@@ -21,7 +21,7 @@ const theme = (name, type, colors) => ({
     },
   ],
 })
-const highlighter = createHighlighter({
+const highlighterPromise = createHighlighter({
   langs: ['javascript'],
   themes: [
     theme('original-light', 'light', {
@@ -71,7 +71,7 @@ const classes = {
   },
 }
 export async function highlight(source) {
-  return (await highlighter)
+  return (await highlighterPromise)
     .codeToHtml(source, {
       lang: 'javascript',
       themes: { light: 'original-light', dark: 'original-dark' },
