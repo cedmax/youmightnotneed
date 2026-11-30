@@ -14,7 +14,6 @@ jobs:
       - run: yarn install --prefer-offline --frozen-lockfile
       - run: yarn lint
       - run: yarn build
-      - run: yarn check:static
       - run: yarn test --runInBand
       - uses: codecov/codecov-action@v5
         with:

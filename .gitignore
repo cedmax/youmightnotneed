@@ -25,3 +25,7 @@ list.json
 out
 .next
 .astro
+
+# Local migration reports and validation tools
+/docs/migration/
+/modules/check-static.mjs

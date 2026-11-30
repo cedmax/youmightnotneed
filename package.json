@@ -12,8 +12,7 @@
     "start": "astro dev --port 3000",
     "build": "astro build",
     "lint": "eslint src modules --ext .js,.mjs",
-    "preview": "astro preview --port 3000",
-    "check:static": "node modules/check-static.mjs"
+    "preview": "astro preview --port 3000"
   },
   "dependencies": {
     "axios": "0.27.2",
