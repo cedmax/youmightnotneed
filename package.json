@@ -7,7 +7,7 @@
     "new": "node modules/new",
     "contributors": "node modules/contributors",
     "serve": "astro preview --port 3000",
-    "pretest": "yarn lint",
+    "pretest": "pnpm lint",
     "test": "jest",
     "start": "astro dev --port 3000",
     "build": "astro build",
@@ -65,5 +65,6 @@
   "private": true,
   "engines": {
     "node": ">=24.0.0 <25"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }
