@@ -1,5 +1,6 @@
 {
   "extends": ["eslint:recommended", "prettier"],
+  "ignorePatterns": ["**/*.json", "**/*.yaml", "**/*.yml"],
   "env": {
     "jest": true,
     "es6": true,
