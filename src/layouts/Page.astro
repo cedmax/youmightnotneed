@@ -1,7 +1,8 @@
 ---
 import '@exampledev/new.css/new.css'
 import '../styles/site.css'
-const { title, content, footer, key } = Astro.props
+
+const { title, content, footer, key, includeCanonical = true } = Astro.props
 const siteRoot =
   process.env.PULL_REQUEST === 'true'
     ? process.env.DEPLOY_PRIME_URL
@@ -9,6 +10,10 @@ const siteRoot =
         'http://',
         'https://',
       )
+
+const canonicalUrl = includeCanonical
+  ? new URL(`/${key === 'index' ? '' : key}`, siteRoot).href
+  : undefined
 ---
 
 <!doctype html>
@@ -17,6 +22,7 @@ const siteRoot =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <meta name="msvalidate.01" content="0B159474AD5BF3967C81DAEA4C4F9F2B" />
     <meta
       name="description"
